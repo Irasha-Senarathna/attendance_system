@@ -1,3 +1,14 @@
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // This is the line you are trying to add, formatted for Kotlin:
+        classpath("com.google.gms:google-services:4.4.0")
+    }
+}
 allprojects {
     repositories {
         google()
