@@ -4,7 +4,7 @@ class TaskModel {
   final String id;
   final String uid;
   final String task;
-  final bool completed;
+  bool completed; // <-- changed to mutable
   final DateTime date;
 
   TaskModel({
@@ -32,7 +32,7 @@ class TaskModel {
       completed: map['completed'] ?? false,
       date: map['date'] is Timestamp
           ? (map['date'] as Timestamp).toDate()
-          : DateTime.parse(map['date']), // fallback
+          : DateTime.parse(map['date']), // fallback for older data
     );
   }
 }

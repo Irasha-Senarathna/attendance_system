@@ -89,6 +89,12 @@ class DbService {
   // ---------------- ATTENDANCE ----------------
   Future<void> markAttendance(String uid, String name, String status) async {
     try {
+      // Check if already checked in today
+      if (status == 'Check In' && await hasCheckedInToday(uid)) {
+        print("User $uid already checked in today.");
+        return; // Block repeated check-in
+      }
+
       await _db.collection('attendance').add({
         'uid': uid,
         'name': name,
